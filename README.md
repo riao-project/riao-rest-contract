@@ -65,7 +65,11 @@ import type { ReadRequest, ReadResponse } from '@riao/rest-contract';
 
 const request: ReadRequest = { id: '1' };
 
-const response: ReadResponse<User> = { id: '1', email: 'alice@example.com', name: 'Alice' };
+const response: ReadResponse<User> = {
+	id: '1',
+	email: 'alice@example.com',
+	name: 'Alice',
+};
 ```
 
 ### Update
@@ -119,7 +123,7 @@ const request: SearchRequest = {
 	where: [{ column: 'active', operator: '=', value: true }],
 	aggregates: [{ column: 'id', function: 'count', alias: 'total' }],
 	groupBy: ['department'],
-	order: [{ column: 'name', direction: 'ASC' }],
+	order: { name: 'ASC' },
 };
 
 const response: SearchResponse<User> = {

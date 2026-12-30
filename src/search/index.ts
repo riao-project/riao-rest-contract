@@ -1,4 +1,7 @@
-import type { DatabaseRecordWithId } from '../common/index.js';
+import type {
+	DatabaseRecordWithId,
+	RiaoOrderDirection,
+} from '../common/index.js';
 import type { ListRequest } from '../list/index.js';
 
 export interface RiaoSearchCondition {
@@ -18,17 +21,14 @@ export interface RiaoAggregateColumn {
 	alias?: string;
 }
 
-export interface RiaoOrderItem {
-	column: string;
-	direction?: 'ASC' | 'DESC';
-}
+export type RiaoOrder = Record<string, RiaoOrderDirection>;
 
 export interface SearchRequest extends ListRequest {
 	columns?: string[];
 	where?: RiaoSearchCondition[];
 	aggregates?: RiaoAggregateColumn[];
 	groupBy?: string[];
-	order?: RiaoOrderItem[];
+	order?: RiaoOrder;
 }
 
 export interface SearchResponse<
