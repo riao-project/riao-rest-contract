@@ -1,10 +1,13 @@
-import type { DatabaseRecordWithId } from '../common/index.js';
+import type {
+	DatabaseRecordWithId,
+	RiaoOrderDirection,
+} from '../common/index.js';
 
 export interface ListRequest {
 	limit?: number;
 	offset?: number;
 	orderBy?: string;
-	orderDirection?: 'ASC' | 'DESC';
+	orderDirection?: RiaoOrderDirection;
 }
 
 export type ListResponse<

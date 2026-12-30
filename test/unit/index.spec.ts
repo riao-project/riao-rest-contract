@@ -5,7 +5,7 @@ import type {
 	ListResponse,
 	RiaoSearchCondition,
 	RiaoAggregateColumn,
-	RiaoOrderItem,
+	RiaoOrder,
 	SearchRequest,
 	SearchResponse,
 	CreateRequest,
@@ -134,13 +134,12 @@ describe('rest-contract types', () => {
 		expect(aggregate.function).toBe('count');
 	});
 
-	it('should allow valid assignments to Order Items', () => {
-		const order: RiaoOrderItem = {
-			column: 'updatedAt',
-			direction: 'ASC',
+	it('should allow valid assignments to order', () => {
+		const order: RiaoOrder = {
+			updatedAt: 'ASC',
 		};
 
-		expect(order.direction).toBe('ASC');
+		expect(order['updatedAt']).toBe('ASC');
 	});
 
 	it('should allow valid assignments to SearchRequest', () => {
@@ -149,7 +148,7 @@ describe('rest-contract types', () => {
 			columns: ['id', 'name'],
 			where: [{ column: 'active', operator: '=', value: true }],
 			groupBy: ['departmentId'],
-			order: [{ column: 'joinDate', direction: 'DESC' }],
+			order: { joinDate: 'DESC' },
 		};
 
 		expect(query.columns?.length).toBe(2);
