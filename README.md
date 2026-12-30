@@ -135,9 +135,9 @@ const response: SearchResponse<User> = {
 ## Contributing
 
 - [Contributing Guide](./CONTRIBUTING.md)
-- [Setup Guide](./docs/guides/setup.md)
-- [Development Guide](./docs/guides/development.md)
+- [Setup Guide](./docs/contributing/setup.md)
+- [Development Guide](./docs/contributing/development.md)
 
 ## License
 
-Licensed under the [MIT](LICENSE.md).
+Licensed under the [MIT License](LICENSE.md).
